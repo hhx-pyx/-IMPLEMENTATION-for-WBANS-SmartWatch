@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 核心使用LinearLayout替代BoxInsetLayout，适配Wear OS屏幕 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="8dp"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <!-- 滚动容器：适配小屏内容过多的情况 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <!-- 内容容器：垂直排列所有控件 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="4dp"
+            android:gravity="center_horizontal">
+
+            <!-- 测试消息展示文本 -->
+            <TextView
+                android:id="@+id/tv_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@android:color/black"
+                android:background="@android:color/white"
+                android:padding="6dp"
+                android:layout_marginBottom="12dp"
+                android:text="测试消息：加载中..." />
+
+            <!-- 签密按钮 -->
+            <Button
+                android:id="@+id/btn_signcrypt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Signcryption"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"
+                android:enabled="false" />
+
+<!--            &lt;!&ndash; 解签密按钮 &ndash;&gt;-->
+<!--            <Button-->
+<!--                android:id="@+id/btn_unsigncrypt"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="执行解签密"-->
+<!--                android:textSize="14sp"-->
+<!--                android:layout_marginBottom="12dp"-->
+<!--                android:enabled="false" />-->
+
+            <!-- 结果展示文本 -->
+            <TextView
+                android:id="@+id/tv_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:background="@android:color/white"
+                android:padding="6dp"
+                android:minLines="5"
+                android:text="等待密钥初始化..." />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
